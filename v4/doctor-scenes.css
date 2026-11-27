@@ -1,0 +1,36 @@
+/* Architectural art direction shared by the five existing physician scenes.
+   The image is a decorative field; the real portraits and facts remain separate. */
+.story{isolation:isolate}
+.story:before,.team-portraits:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ background-image:linear-gradient(100deg,#f1e8dc20,#f1e8dc28 52%,#f1e8dc15),url('/assets/consult-architecture-v43.webp');
+ background-size:cover;background-position:58% center;
+}
+.story:before{
+ inset:0 42% 0 0;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 10%,#000 62%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+ mask-composite:intersect;
+}
+.story .doctor-photo,.crown .story .doctor-photo{background:none;z-index:1}
+.story-heading,.doctor-bio{position:relative;z-index:1}
+.team-portraits{position:relative;isolation:isolate;background:none}
+.team-portraits:before{
+ inset:0 -2% 0;
+ background-position:center 54%;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 87%,transparent);
+ mask-composite:intersect;
+}
+.team .doctor-photo{z-index:1}
+@media(max-width:700px){
+ .story:before{content:none}
+ .story .doctor-photo{isolation:isolate}
+ .story .doctor-photo:after{
+ content:"";position:absolute;inset:0 -12px 0;z-index:0;pointer-events:none;
+ background:linear-gradient(90deg,#f1e8dc20,#f1e8dc18),url('/assets/consult-architecture-v43.webp') 59% center/cover no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 13%,#000 89%,transparent);mask-composite:intersect;
+ }
+ .team-portraits:before{background-position:58% center;inset:0 -8px}
+}
+@media(min-width:701px) and (max-width:900px){
+ .story:before{inset:0 45% 0 0}
+}

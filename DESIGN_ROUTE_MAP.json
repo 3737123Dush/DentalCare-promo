@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "status": "design-proposal-not-live",
+  "campaignId": "716528760",
+  "observedAt": "2026-11-26T19:14:21Z",
+  "trackingPhoneId": "1927650074135878101",
+  "previewHost": "promodentalcare.duckdns.org",
+  "phoneCandidate": "+79281453720",
+  "phoneVerified": false,
+  "notes": [
+    "The intent targets are analytical recommendations, not existing keyword routing. Ads may be selected for any keyword within their group.",
+    "Preserve source parameters when navigating among routes and sections; keep fragment after query string.",
+    "All-on-4 prosthetics sitelink maps to fixed prosthesis price/contents block, not a generic page. Review title/description compatibility at cutover; no silent promise expansion.",
+    "For prices sitelinks, retain a relevant price table and CTA. Broad existing descriptions may need narrowing before cutover.",
+    "Autotargeting defaults are design suggestions, not a Direct change.",
+    "Approved 26.11.2026: selective price hierarchy and progressive disclosure. Name the priced service precisely; place essential cost boundaries prominently in the relevant nearby section. Do not make multiple unrelated price amounts compete in the hero or defer material information behind lead submission.",
+    "27.11.2026 — пользователь подтвердил бесплатный первичный приём ортопеда для рекламных страниц. В наблюдении Direct от 26.11 был оффер 3 500 ₽; историческое наблюдение не изменено, перед переключением требуется согласовать актуальный текст объявления и основной прайс. Уточнение клиники: для All-on-4 акриловый протез 180 000 ₽ либо цирконий 408 000 ₽, металлокерамику для этой услуги исключить.",
+    "Уточнение пользователя 27.11.2026: 408 000 ₽ относится к цирконию All-on-6, цена циркония All-on-4 не подтверждена; в лендинге All-on-4 показывать «Уточняется», акрил 180 000 ₽. Не переносить 408 000 ₽ на All-on-4 даже при объединенной позиции All-on-4/6 на старом сайте.",
+    "27.11.2026 — последнее уточнение клиники заменяет предыдущие сведения о постоянных протезах: одинаковые тарифы для All-on-4 и All-on-6 — акрил 180 000 ₽, металлокерамика 220 000 ₽, цирконий 299 000 ₽. Цена хирургического этапа All-on-4 сохранена по прежнему подтверждению; не трактовать эти тарифы как стоимость лечения под ключ.",
+    "27.11.2026 — актуальная терминология: композитный протез на титановой балке — 180 000 ₽; бесплатно предоставляется консультация стоматолога-ортопеда. Предыдущие названия не использовать в опубликованном контенте."
+  ],
+  "groups": [
+    {
+      "id": "5829358356",
+      "name": "Имплантация",
+      "intents": [
+        {
+          "target": "/implantation/",
+          "phrases": [
+            "имплантация 1 зуба",
+            "установка импланта зуба",
+            "консультация имплантолога",
+            "имплантация зубов в ростове на дону цены"
+          ]
+        },
+        {
+          "target": "/implantation/all-on-4/",
+          "phrases": [
+            "зубы на 4 имплантах"
+          ]
+        }
+      ],
+      "autotargetingDefault": "/implantation/"
+    },
+    {
+      "id": "5829358357",
+      "name": "Протезирование",
+      "intents": [
+        {
+          "target": "/prosthetics/consultation/",
+          "phrases": [
+            "консультация стоматолога ортопеда",
+            "стоматолог ортопед рядом",
+            "протезирование зубов в ростове на дону цены",
+            "стоматолог ортопед ростов"
+          ]
+        },
+        {
+          "target": "/prosthetics/",
+          "phrases": [
+            "зубная коронка цена -скупка",
+            "коронка на зуб цена -скупка"
+          ]
+        },
+        {
+          "target": "/prosthetics/#zirconia",
+          "phrases": [
+            "зубные коронки из циркония -скупка",
+            "циркониевые коронки цена -скупка"
+          ]
+        },
+        {
+          "target": "/prosthetics/#metal",
+          "phrases": [
+            "металлокерамическая коронка цена -скупка",
+            "сколько стоит зубная коронка из металлокерамики -скупка"
+          ]
+        },
+        {
+          "target": "/prosthetics/#implant-crown",
+          "phrases": [
+            "коронка на имплант цена -скупка"
+          ]
+        }
+      ],
+      "autotargetingDefault": "/prosthetics/"
+    },
+    {
+      "id": "5829358358",
+      "name": "Ортодонтия",
+      "intents": [
+        {
+          "target": "/orthodontics/",
+          "phrases": [
+            "исправление прикуса брекетами",
+            "сколько стоит исправление прикуса брекетами",
+            "сколько стоит поставить брекеты ростов на дону",
+            "сколько стоит установка брекетов"
+          ]
+        },
+        {
+          "target": "/orthodontics/#process",
+          "phrases": [
+            "ортодонт ростов на дону взрослый",
+            "записаться к ортодонту"
+          ]
+        },
+        {
+          "target": "/orthodontics/aligners/",
+          "phrases": [
+            "исправление прикуса элайнерами",
+            "элайнеры стоимость лечения",
+            "элайнеры стоимость ростов на дону",
+            "элайнеры цена ростов"
+          ]
+        }
+      ],
+      "autotargetingDefault": "/orthodontics/"
+    }
+  ],
+  "entries": [
+    {
+      "adId": "1927575691743182539",
+      "groupId": "5829358356",
+      "sitelinkSetId": "1527343285",
+      "family": "implant",
+      "path": "/implantation/",
+      "currentUrl": "https://dentalcare161.ru/services/implantatsiya-zubov",
+      "hero": {
+        "headline": "Имплантация зубов в Ростове-на-Дону",
+        "price": "Установка импланта от 30 000 ₽",
+        "qualification": "Начните со встречи с имплантологом и обсудите, как восстановить зуб.",
+        "cta": "Записаться к имплантологу"
+      },
+      "sections": [
+        "methods",
+        "prices",
+        "doctor",
+        "process",
+        "faq",
+        "clinics",
+        "callback"
+      ],
+      "anchorIds": [
+        "methods",
+        "prices",
+        "process",
+        "doctor",
+        "faq",
+        "clinics",
+        "callback",
+        "doctor-tonyan"
+      ],
+      "sitelinks": [
+        {
+          "title": "All-on-4",
+          "currentUrl": "https://dentalcare161.ru/services/all-on-4",
+          "target": "/implantation/all-on-4/"
+        },
+        {
+          "title": "Стоимость лечения",
+          "currentUrl": "https://dentalcare161.ru/prices",
+          "target": "/implantation/#prices"
+        },
+        {
+          "title": "Врачи клиники",
+          "currentUrl": "https://dentalcare161.ru/doctors",
+          "target": "/implantation/#doctor"
+        },
+        {
+          "title": "Где нас найти",
+          "currentUrl": "https://dentalcare161.ru/contacts#contact-clinics",
+          "target": "/implantation/#clinics"
+        }
+      ]
+    },
+    {
+      "adId": "1927584068005712349",
+      "groupId": "5829358356",
+      "sitelinkSetId": "1527343286",
+      "family": "implant",
+      "path": "/implantation/all-on-4/",
+      "currentUrl": "https://dentalcare161.ru/services/all-on-4",
+      "hero": {
+        "headline": "Восстановление зубного ряда на 4 имплантах",
+        "price": "Хирургический этап All-on-4 — 220 000 ₽",
+        "qualification": "Обсудите с имплантологом возможности восстановления зубного ряда.",
+        "cta": "Обсудить All-on-4 с врачом"
+      },
+      "sections": [
+        "methods",
+        "prices",
+        "doctor",
+        "process",
+        "faq",
+        "clinics",
+        "callback"
+      ],
+      "anchorIds": [
+        "methods",
+        "prices",
+        "process",
+        "doctor",
+        "faq",
+        "clinics",
+        "callback",
+        "doctor-tonyan",
+        "doctor-kocharov"
+      ],
+      "sitelinks": [
+        {
+          "title": "Имплантация зубов",
+          "currentUrl": "https://dentalcare161.ru/services/implantatsiya-zubov",
+          "target": "/implantation/"
+        },
+        {
+          "title": "Протезирование",
+          "currentUrl": "https://dentalcare161.ru/services/protezirovanie",
+          "target": "/implantation/all-on-4/#prices"
+        },
+        {
+          "title": "Сергей Кочаров",
+          "currentUrl": "https://dentalcare161.ru/doctors/kocharov-sergey-eduardovich",
+          "target": "/implantation/all-on-4/#doctor-kocharov"
+        },
+        {
+          "title": "Стоимость услуг",
+          "currentUrl": "https://dentalcare161.ru/prices",
+          "target": "/implantation/all-on-4/#prices"
+        },
+        {
+          "title": "Где нас найти",
+          "currentUrl": "https://dentalcare161.ru/contacts#contact-clinics",
+          "target": "/implantation/all-on-4/#clinics"
+        }
+      ]
+    },
+    {
+      "adId": "1927575691743182540",
+      "groupId": "5829358357",
+      "sitelinkSetId": "1527343287",
+      "family": "prost",
+      "path": "/prosthetics/",
+      "currentUrl": "https://dentalcare161.ru/services/koronki-na-zuby",
+      "hero": {
+        "headline": "Коронки на зубы в Ростове-на-Дону",
+        "price": "Металлокерамика от 14 000 ₽ · цирконий от 23 000 ₽",
+        "qualification": "Подберите подходящий вариант восстановления зуба вместе с ортопедом.",
+        "cta": "Записаться к ортопеду"
+      },
+      "sections": [
+        "materials",
+        "metal",
+        "zirconia",
+        "implant-crown",
+        "doctor",
+        "prices",
+        "process",
+        "faq",
+        "clinics",
+        "callback"
+      ],
+      "anchorIds": [
+        "materials",
+        "metal",
+        "zirconia",
+        "implant-crown",
+        "prices",
+        "process",
+        "doctor",
+        "faq",
+        "clinics",
+        "callback",
+        "doctor-kocharov"
+      ],
+      "sitelinks": [
+        {
+          "title": "Металлокерамика",
+          "currentUrl": "https://dentalcare161.ru/services/metallokeramicheskie-koronki",
+          "target": "/prosthetics/#metal"
+        },
+        {
+          "title": "Циркониевые коронки",
+          "currentUrl": "https://dentalcare161.ru/services/tsirkonievye-koronki",
+          "target": "/prosthetics/#zirconia"
+        },
+        {
+          "title": "Коронка на импланте",
+          "currentUrl": "https://dentalcare161.ru/services/koronka-na-implantate",
+          "target": "/prosthetics/#implant-crown"
+        },
+        {
+          "title": "Сергей Кочаров",
+          "currentUrl": "https://dentalcare161.ru/doctors/kocharov-sergey-eduardovich",
+          "target": "/prosthetics/#doctor-kocharov"
+        },
+        {
+          "title": "Где нас найти",
+          "currentUrl": "https://dentalcare161.ru/contacts#contact-clinics",
+          "target": "/prosthetics/#clinics"
+        }
+      ]
+    },
+    {
+      "adId": "1927584068005712350",
+      "groupId": "5829358357",
+      "sitelinkSetId": "1527343288",
+      "family": "prost",
+      "path": "/prosthetics/consultation/",
+      "currentUrl": "https://dentalcare161.ru/services#protezirovanie",
+      "hero": {
+        "headline": "Консультация стоматолога-ортопеда",
+        "price": "Консультация — бесплатно",
+        "qualification": "Обсудите со специалистом варианты восстановления зубов и их стоимость.",
+        "cta": "Записаться на консультацию"
+      },
+      "sections": [
+        "doctor",
+        "process",
+        "materials",
+        "metal",
+        "zirconia",
+        "implant-crown",
+        "prices",
+        "faq",
+        "clinics",
+        "callback"
+      ],
+      "anchorIds": [
+        "process",
+        "materials",
+        "metal",
+        "zirconia",
+        "implant-crown",
+        "prices",
+        "doctor",
+        "faq",
+        "clinics",
+        "callback",
+        "doctor-kocharov"
+      ],
+      "sitelinks": [
+        {
+          "title": "Врач Сергей Кочаров",
+          "currentUrl": "https://dentalcare161.ru/doctors/kocharov-sergey-eduardovich",
+          "target": "/prosthetics/consultation/#doctor-kocharov"
+        },
+        {
+          "title": "Коронки на зубы",
+          "currentUrl": "https://dentalcare161.ru/services/koronki-na-zuby",
+          "target": "/prosthetics/"
+        },
+        {
+          "title": "Коронка на импланте",
+          "currentUrl": "https://dentalcare161.ru/services/koronka-na-implantate",
+          "target": "/prosthetics/consultation/#implant-crown"
+        },
+        {
+          "title": "Цены на услуги",
+          "currentUrl": "https://dentalcare161.ru/prices",
+          "target": "/prosthetics/consultation/#prices"
+        },
+        {
+          "title": "Где нас найти",
+          "currentUrl": "https://dentalcare161.ru/contacts#contact-clinics",
+          "target": "/prosthetics/consultation/#clinics"
+        }
+      ]
+    },
+    {
+      "adId": "1927575691743182541",
+      "groupId": "5829358358",
+      "sitelinkSetId": "1527343289",
+      "family": "ortho",
+      "path": "/orthodontics/",
+      "currentUrl": "https://dentalcare161.ru/services/brekety",
+      "hero": {
+        "headline": "Исправление прикуса брекетами",
+        "price": "Первичный приём ортодонта — 1 000 ₽",
+        "qualification": "Начните с консультации и найдите подходящий способ исправления прикуса.",
+        "cta": "Записаться к ортодонту"
+      },
+      "sections": [
+        "doctor",
+        "methods",
+        "prices",
+        "process",
+        "faq",
+        "clinics",
+        "callback"
+      ],
+      "anchorIds": [
+        "methods",
+        "prices",
+        "process",
+        "doctor",
+        "faq",
+        "clinics",
+        "callback",
+        "doctor-ivanova"
+      ],
+      "sitelinks": [
+        {
+          "title": "Элайнеры",
+          "currentUrl": "https://dentalcare161.ru/services/elaynery",
+          "target": "/orthodontics/aligners/"
+        },
+        {
+          "title": "Ортодонт Дарья Иванова",
+          "currentUrl": "https://dentalcare161.ru/doctors/ivanova-darya-evgenevna",
+          "target": "/orthodontics/#doctor-ivanova"
+        },
+        {
+          "title": "Стоимость приёма",
+          "currentUrl": "https://dentalcare161.ru/prices",
+          "target": "/orthodontics/#prices"
+        },
+        {
+          "title": "Где нас найти",
+          "currentUrl": "https://dentalcare161.ru/contacts#contact-clinics",
+          "target": "/orthodontics/#clinics"
+        }
+      ]
+    },
+    {
+      "adId": "1927584068005712351",
+      "groupId": "5829358358",
+      "sitelinkSetId": "1527343290",
+      "family": "ortho",
+      "path": "/orthodontics/aligners/",
+      "currentUrl": "https://dentalcare161.ru/services/elaynery",
+      "hero": {
+        "headline": "Исправление прикуса прозрачными элайнерами",
+        "price": "Первичный приём ортодонта — 1 000 ₽",
+        "qualification": "Узнайте, подходит ли вам лечение прозрачными элайнерами.",
+        "cta": "Обсудить лечение с ортодонтом",
+        "detailsLink": {
+          "label": "О методе и стоимости лечения",
+          "target": "/orthodontics/aligners/#prices"
+        }
+      },
+      "sections": [
+        "prices",
+        "doctor",
+        "methods",
+        "process",
+        "faq",
+        "clinics",
+        "callback"
+      ],
+      "anchorIds": [
+        "methods",
+        "prices",
+        "process",
+        "doctor",
+        "faq",
+        "clinics",
+        "callback",
+        "doctor-ivanova"
+      ],
+      "sitelinks": [
+        {
+          "title": "Брекеты",
+          "currentUrl": "https://dentalcare161.ru/services/brekety",
+          "target": "/orthodontics/"
+        },
+        {
+          "title": "Ортодонт Дарья Иванова",
+          "currentUrl": "https://dentalcare161.ru/doctors/ivanova-darya-evgenevna",
+          "target": "/orthodontics/aligners/#doctor-ivanova"
+        },
+        {
+          "title": "Стоимость приёма",
+          "currentUrl": "https://dentalcare161.ru/prices",
+          "target": "/orthodontics/aligners/#prices"
+        },
+        {
+          "title": "Где нас найти",
+          "currentUrl": "https://dentalcare161.ru/contacts#contact-clinics",
+          "target": "/orthodontics/aligners/#clinics"
+        }
+      ],
+      "priceDisclosure": {
+        "section": "prices",
+        "text": "Базовый курс лечения на обе челюсти — 298 000 ₽",
+        "placement": "Ближайший содержательный раздел после первого экрана, доступен непосредственно из hero по ссылке «О методе и стоимости лечения». До переключения объявления проверить соответствие рекламной цене и модерации; при необходимости разместить спокойную строку цены курса в hero без конкуренции с CTA."
+      }
+    }
+  ]
+}

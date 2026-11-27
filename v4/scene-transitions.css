@@ -1,0 +1,113 @@
+/* V4.7 — one scene junction across the six campaign entrances.
+   Only decorative surfaces are feathered. Text, controls and physician cutouts are not masked. */
+body:has(.hero){
+ --bridge-overlap:56px;
+ --scene-edge:clamp(20px,2vw,36px);
+ --scene-fade:44px;
+ --warm:#f1e8dc;
+}
+body .cover{background:transparent;z-index:2}
+.cover:before{
+ content:"";position:absolute;inset:0 0 var(--bridge-overlap);z-index:-1;pointer-events:none;background:var(--warm);
+ mask-image:linear-gradient(90deg,transparent,#000 var(--scene-edge),#000 calc(100% - var(--scene-edge)),transparent),
+ linear-gradient(180deg,#000 calc(100% - var(--scene-fade)),transparent);
+ mask-composite:intersect;
+}
+.cover .mast,.cover .hero{background:transparent}
+/* The full-width implant photograph already spans the header; no top fade.
+   Other photos start below the header: a short edge transition only.
+   The inward fade on each photograph is independent of its outward edge. */
+.cover .hero-art{background:transparent;mask-composite:intersect}
+.implant .cover .hero-art{
+ mask-image:linear-gradient(90deg,#000 calc(100% - var(--scene-edge)),transparent),
+ linear-gradient(180deg,#000 calc(100% - var(--scene-fade)),transparent);
+}
+.crown .cover .hero-art{
+ mask-image:linear-gradient(90deg,transparent,#000 var(--scene-edge)),
+ linear-gradient(180deg,transparent,#000 20px,#000 calc(100% - var(--scene-fade)),transparent);
+}
+.all .cover .hero-art,.braces .cover .hero-art,.align .cover .hero-art{
+ mask-image:linear-gradient(90deg,#000 calc(100% - var(--scene-edge)),transparent),
+ linear-gradient(180deg,transparent,#000 20px,#000 calc(100% - var(--scene-fade)),transparent);
+}
+.all .hero-image{mask-image:linear-gradient(90deg,transparent,#000 31%);mask-composite:add}
+.braces .hero-image,.align .hero-image{mask-image:linear-gradient(90deg,transparent,#000 18%);mask-composite:add}
+.cover .bridge{
+ position:relative;inset:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ margin:calc(-1 * var(--bridge-overlap)) var(--g) 0;min-height:calc(2 * var(--bridge-overlap));
+ box-shadow:0 9px 26px #263b3020;
+}
+.cover .bridge>a,.cover .bridge>a+a{
+ font-size:clamp(22px,2.15vw,32px);padding-block:18px;line-height:1.13;
+}
+.cover .bridge p{font-size:15px;line-height:1.4;margin-top:5px}
+body .care-sequence{position:relative;display:flow-root;margin-top:calc(-1 * var(--bridge-overlap));background:transparent}
+.care-sequence>.story:first-child{
+ padding-top:calc(var(--bridge-overlap) + clamp(32px,4vw,62px));
+}
+.care-sequence>.all-method:first-child{
+ padding-top:calc(var(--bridge-overlap) + clamp(32px,4vw,62px));
+}
+.align .care-sequence>.cost:first-child{margin-top:calc(var(--bridge-overlap) + clamp(25px,3vw,44px))}
+.consult .consult-story{margin-top:0;background:transparent}
+.consult .consult-visual{background:transparent}
+/* Consultation is a two-scene composition. Match the seam's colors rather than
+   fading both halves to white. Preserve the original architecture and dark identity field. */
+.consult .cover:before{content:none}
+.consult .consult-atmosphere{
+ background-image:linear-gradient(90deg,#f1e8dc70 0%,#f1e8dc55 36%,#f1e8dc60 48%,#f1e8dc30 56%,transparent 66%,#193b31dc 76%,#193b31e8 85%,#193b31e8 100%),url('/assets/consult-architecture-v43.webp');
+ background-size:cover;background-position:center 49%;
+ mask-image:linear-gradient(90deg,transparent,#000 var(--scene-edge),#000 calc(100% - var(--scene-edge)),transparent);
+ mask-composite:add;
+}
+.consult .consult-atmosphere:after{
+ background:var(--scene-joint);
+ mask-image:linear-gradient(180deg,transparent calc(100% - 96px),#000 100%);
+}
+.consult .consult-visual:after{display:none}
+.consult .consult-story:before{
+ height:100%;
+ background:linear-gradient(180deg,transparent 0%,var(--warm) 185px,var(--warm) calc(100% - var(--scene-fade)),var(--paper)),var(--scene-joint);
+ mask-image:linear-gradient(90deg,transparent,#000 var(--scene-edge),#000 calc(100% - var(--scene-edge)),transparent);
+ mask-composite:add;
+}
+.consult .consult-story .consult-clinic img{
+ mask-image:linear-gradient(90deg,transparent,#000 17%,#000 calc(100% - var(--scene-edge)),transparent),
+ linear-gradient(180deg,transparent,#000 14%,#000 calc(100% - 38px),transparent);
+ mask-composite:intersect;
+}
+@media(min-width:901px) and (max-width:1199px){
+ body:has(.hero){--bridge-overlap:64px}
+ .cover .bridge>a,.cover .bridge>a+a{font-size:clamp(21px,2.15vw,26px)}
+ .cover .bridge p{font-size:14px}
+}
+@media(max-width:900px){
+ body:has(.hero){--bridge-overlap:84px;--scene-edge:12px;--scene-fade:32px}
+ body.implant:has(.hero){--bridge-overlap:102px}
+ body.consult:has(.hero){--bridge-overlap:104px}
+ .cover:before{mask-image:linear-gradient(180deg,#000 calc(100% - 32px),transparent);mask-composite:add}
+ .implant .cover .hero-art,.all .cover .hero-art,.crown .cover .hero-art,.braces .cover .hero-art,.align .cover .hero-art{
+ mask-image:linear-gradient(180deg,transparent,#000 24px,#000 calc(100% - 34px),transparent);mask-composite:add;
+ }
+ .all .hero-image,.braces .hero-image,.align .hero-image{mask-image:none}
+ .cover .bridge{grid-template-columns:1fr;grid-template-rows:auto auto;margin:calc(-1 * var(--bridge-overlap)) var(--edge) 0}
+ .cover .bridge>a,.cover .bridge>a+a{font-size:21px;padding-block:14px;min-height:0}
+ .cover .bridge p{font-size:14px}
+ .care-sequence>.story:first-child,.care-sequence>.all-method:first-child{padding-top:calc(var(--bridge-overlap) + 28px)}
+ .consult .cover:before{content:""}
+ .consult .consult-atmosphere{background-image:url('/assets/consult-architecture-v43.webp');background-position:77% center;mask-image:linear-gradient(180deg,transparent,#000 28px);mask-composite:add}
+ .consult .consult-atmosphere:after{background:none;mask-image:none}
+ .consult .consult-story:before{background:linear-gradient(180deg,var(--paper),var(--warm) 52px,var(--warm) calc(100% - 32px),var(--paper));height:100%;mask-image:none}
+ .consult .consult-story .consult-clinic img{mask-image:linear-gradient(180deg,transparent,#000 24px,#000 calc(100% - 32px),transparent);mask-composite:add}
+ .consult .hero-portrait .name{background:linear-gradient(180deg,var(--deep) 0%,var(--deep) 48%,var(--paper) 100%)}
+}
+@media(min-width:701px) and (max-width:900px){
+ body:has(.hero),body.implant:has(.hero),body.consult:has(.hero){--bridge-overlap:64px}
+ .cover .bridge{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+}
+@media(max-width:360px){
+ body:has(.hero){--bridge-overlap:102px}
+ body.implant:has(.hero){--bridge-overlap:112px}
+ body.consult:has(.hero){--bridge-overlap:120px}
+ .cover .bridge>a,.cover .bridge>a+a{font-size:20px}
+}

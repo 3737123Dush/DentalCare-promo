@@ -1,0 +1,8 @@
+dist/
+dist-v*/
+qa/
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*

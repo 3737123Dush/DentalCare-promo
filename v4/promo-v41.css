@@ -1,0 +1,178 @@
+/* V4.1: scoped to five reviewed routes. Implantation never loads this stylesheet. */
+.all,.consult,.braces,.align{--scene:#f1e8dc}
+.all .cover,.consult .cover,.braces .cover,.align .cover,
+.all .mast,.consult .mast,.braces .mast,.align .mast{background:var(--scene)}
+/* A real photograph is a scene, not a card. Use the image's natural aspect ratio. */
+.all .hero,.braces .hero,.align .hero,.consult .hero{
+  position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(560px,45vw,690px);
+  padding:0;gap:0;background:var(--scene);overflow:hidden
+}
+.all .hero-copy,.braces .hero-copy,.align .hero-copy,.consult .hero-copy{
+  position:relative;z-index:2;order:0;flex:none;width:55%;max-width:850px;margin:0 0 0 var(--g);padding:28px 0 77px
+}
+.all .hero h1,.braces .hero h1,.align .hero h1,.consult .hero h1{
+  font-size:clamp(44px,4.9vw,76px);line-height:1.035;letter-spacing:-.045em;max-width:15ch;text-wrap:balance
+}
+.all .hero-desc,.braces .hero-desc,.align .hero-desc,.consult .hero-desc{max-width:31ch}
+.all .hero-art,.braces .hero-art,.align .hero-art{
+  position:absolute;inset:0 0 0 auto;z-index:0;max-width:none;flex:none;width:66%;height:100%;aspect-ratio:auto;align-self:stretch;
+  margin:0;border-radius:0;overflow:hidden;background:transparent
+}
+.all .hero-image,.braces .hero-image,.align .hero-image{
+  position:absolute;inset:auto 0 0 auto;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:right bottom;
+  mask-image:linear-gradient(to right,transparent 0%,#000 24%);transform:none;animation:none
+}
+.all .hero-art:after,.braces .hero-art:after,.align .hero-art:after{display:none}
+
+.all .hero-image{width:auto;height:100%;max-width:none;object-position:right bottom;mask-image:linear-gradient(to right,transparent 0%,#000 31%)}
+.all .hero-art{width:75%}
+.all .hero-copy{width:51%}
+.braces .hero-art,.align .hero-art{width:56%}
+.braces .hero-image,.align .hero-image{height:calc(100% - 28px);width:auto;max-width:none;mask-image:linear-gradient(to right,transparent 0%,#000 18%)}
+.braces .hero h1{max-width:14ch}
+.align .hero h1{max-width:15ch;font-size:clamp(42px,4.6vw,70px)}
+/* Real physician as the focal point, using actual transparency, not a fake arch. */
+.consult .hero-copy{width:52%;padding-bottom:86px}
+.consult .hero h1{max-width:14ch}
+.consult-visual{position:absolute;inset:0 0 0 auto;width:51%;z-index:0;
+  background:radial-gradient(ellipse at 64% 46%,#d9e0d1 0%,#e5e7db 31%,transparent 74%);
+  display:flex;align-items:flex-end;justify-content:center}
+.consult .hero-portrait{position:relative;display:flex;width:100%;height:100%;max-width:none;flex:auto;margin:0;padding:0 8% 0 5%;align-self:stretch;justify-content:flex-end;align-items:center;background:none}
+.consult .hero-portrait .portrait{width:auto;max-width:100%;height:clamp(510px,43vw,660px);object-fit:contain;object-position:center bottom;filter:drop-shadow(14px 7px 22px #35433516)}
+.consult .hero-portrait .name{position:absolute;left:auto;right:var(--g);bottom:51px;max-width:calc(100% - 40px);padding:19px 24px;background:var(--deep);color:#fff8ec;border-radius:5px;box-shadow:0 10px 30px #193b3130}
+.consult .hero-portrait .name>strong{font-size:clamp(20px,1.9vw,28px)}
+.consult .hero-portrait .name .experience{color:#fff8ec;gap:8px}
+.consult .hero-portrait .name .experience strong{font-size:clamp(42px,4vw,60px)}
+.consult .consult-story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,100px);align-items:center;padding:clamp(45px,5vw,78px) var(--g) 0}
+.consult .consult-story h2{max-width:18ch}
+.consult .consult-story .action{margin-top:24px}
+.consult-clinic{position:relative;margin:0}
+.consult-clinic img{aspect-ratio:16/10;object-fit:cover;border-radius:7px}
+
+.consult .material-scene{margin-top:clamp(45px,5vw,76px);margin-bottom:0}
+/* Same visible portrait height, same baseline and same caption treatment. */
+.all-method{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,85px);align-items:center;padding:clamp(42px,5vw,75px) var(--g) 0}
+.all-method h2{max-width:19ch}
+.all-method .story-text{margin-top:18px;max-width:47ch}
+.all-method .action{margin-top:24px}
+.all-method figure{max-width:460px;justify-self:center;text-align:center}
+.all-method figure img{width:100%;max-height:260px;object-fit:contain;border-radius:6px}
+
+.team{margin:clamp(46px,5.5vw,82px) var(--g) 0;padding-top:24px;border-top:1px solid #c5c9be}
+.team-heading{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:18px}
+.team-heading h2{font-size:clamp(32px,3.6vw,54px);max-width:23ch}
+.team-heading p{max-width:24ch;color:#46574d;font-size:17px}
+.team-portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,60px);background:radial-gradient(ellipse at 50% 75%,#e0e5d9 0%,transparent 70%)}
+.team .doctor-photo{display:flex;align-items:center;justify-content:flex-end;align-self:stretch;grid-column:auto;grid-row:auto;padding:10px 0 0;background:none;min-width:0}
+.team .portrait{width:auto;max-width:100%;height:clamp(325px,34vw,490px);object-fit:contain;object-position:center bottom}
+.team .name{position:relative;left:auto;right:auto;bottom:auto;align-self:stretch;margin:0;background:#fffdf9;border-radius:5px;box-shadow:0 6px 19px #223b2a13;min-height:145px;display:grid;grid-template-columns:1fr auto;gap:5px 15px}
+.team .name>strong{grid-column:1/-1;font-size:clamp(19px,2vw,28px)}
+.team .name>span:not(.experience){grid-column:1}
+.team .name .experience{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;margin:0;gap:3px}
+.team .name .experience strong{font-size:42px}
+.crown .story .portrait{height:clamp(390px,43vw,620px);width:auto;max-width:100%;align-self:center;object-fit:contain}
+.crown .story .doctor-photo{background:radial-gradient(ellipse at 53% 60%,#dce2d6 0%,transparent 67%)}
+.crown .story .name{left:5%;bottom:25px}
+.braces .story .portrait,.align .story .portrait{height:clamp(380px,41vw,600px);width:auto;max-width:100%;align-self:center}
+@media(min-width:901px) and (max-width:1150px){
+ .all .hero-copy,.braces .hero-copy,.align .hero-copy,.consult .hero-copy{width:53%}
+ .all .hero h1,.braces .hero h1,.align .hero h1,.consult .hero h1{font-size:clamp(40px,4.65vw,57px)}
+ .all .hero-image{height:90%}
+ .braces .hero-image,.align .hero-image{height:88%}
+ .consult .hero-portrait .portrait{height:clamp(450px,48vw,550px)}
+ .consult .hero-portrait .name{right:var(--g);bottom:48px;padding:15px 18px}
+}
+@media(max-width:900px){
+ .all .hero,.braces .hero,.align .hero,.consult .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0;gap:0;overflow:visible}
+ .all .hero-copy,.braces .hero-copy,.align .hero-copy,.consult .hero-copy{order:0;width:auto;flex:auto;max-width:none;margin:0;padding:17px var(--g) 22px}
+ .all .hero h1,.braces .hero h1,.align .hero h1,.consult .hero h1{font-size:clamp(35px,9vw,58px);max-width:none;text-wrap:initial}
+ .all .hero-desc,.braces .hero-desc,.align .hero-desc,.consult .hero-desc{max-width:37ch}
+ .all .hero-art,.braces .hero-art,.align .hero-art{position:relative;inset:auto;order:1;width:100%;height:auto;flex:auto;max-width:none;margin:0;aspect-ratio:auto;overflow:visible;align-self:stretch}
+ .all .hero-image,.braces .hero-image,.align .hero-image{position:relative;inset:auto;width:100%;height:auto;max-width:none;mask-image:none;object-fit:contain;object-position:center;animation:none}
+
+ .consult-visual{position:relative;inset:auto;width:100%;order:1;height:auto;display:block}
+ .consult .hero-portrait{height:auto;width:100%;margin:0;padding:0 var(--g) 24px;align-items:center}
+ .consult .hero-portrait .portrait{height:clamp(360px,103vw,520px);max-width:100%;width:auto}
+ .consult .hero-portrait .name{position:relative;right:auto;bottom:auto;left:auto;margin-top:-12px;width:100%;max-width:none;padding:16px 18px}
+ .consult .hero-portrait .name .experience strong{font-size:40px}
+ .consult .consult-story{display:flex;flex-direction:column;gap:24px;padding:36px var(--g) 0;align-items:stretch}
+ .consult .consult-story .action{margin-top:18px}
+ .consult .consult-story h2{max-width:none}
+ .all-method{display:flex;flex-direction:column;gap:24px;padding:37px var(--g) 0;align-items:stretch}
+ .all-method .story-text{margin-top:13px}
+ .all-method .action{margin-top:18px}
+ .all-method figure{max-width:340px;align-self:center}
+ .team{margin:34px var(--g) 0;padding-top:21px}
+ .team-heading{display:block;margin-bottom:14px}
+ .team-heading h2{font-size:clamp(31px,7.7vw,48px);max-width:none}
+ .team-heading p{font-size:15px;max-width:none;margin-top:9px}
+ .team-portraits{gap:12px}
+ .team .doctor-photo{padding:0;align-self:stretch}
+ .team .portrait{height:clamp(190px,54vw,380px);width:auto;max-width:100%}
+ .team .name{display:flex;flex-direction:column;gap:5px;min-height:0;padding:12px 10px;flex:1;justify-content:flex-start}
+ .team .name>strong{font-size:15px;letter-spacing:-.02em;line-height:1.2;overflow-wrap:normal}
+ .team .name>span{font-size:12px;line-height:1.35}
+ .team .name .experience{margin-top:auto;display:flex;flex-direction:row;justify-content:flex-start;align-items:baseline;gap:4px;padding-top:10px}
+ .team .name .experience strong{font-size:29px}
+ .crown .story .portrait,.braces .story .portrait,.align .story .portrait{height:clamp(320px,91vw,440px);width:auto;max-width:100%}
+ .crown .story .name{left:auto;bottom:auto}
+}
+@media(min-width:701px) and (max-width:900px){
+ .all .hero-art,.braces .hero-art,.align .hero-art{width:100%;max-width:none}
+ .all .hero-image,.braces .hero-image,.align .hero-image{max-height:550px;object-fit:contain}
+ .consult .consult-story{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .all-method{display:grid;grid-template-columns:1.15fr .85fr;align-items:center}
+}
+@media(max-width:360px){
+ .all .hero h1,.braces .hero h1,.align .hero h1,.consult .hero h1{font-size:32px}
+ .team .name{padding:10px 8px}
+ .team .name>strong{font-size:14px}
+}
+
+/* Consultation: a distinct editorial scene in the same green/ivory system.
+   The photograph is real, cropped at the torso, and carries its identification below it. */
+.consult .hero{background:var(--deep);color:#fff8ed}
+.consult .hero-copy{width:50%;padding-right:25px}
+.consult .hero-desc{color:#e1e8dc}
+.consult .hero-offer:before{background:#d5c9b4}
+.consult .hero .action{background:#f4eee2;color:var(--deep)}
+.consult .hero .action:hover{background:#fff}
+.consult-visual{width:50%;background:linear-gradient(112deg,#d8ddd1,#f0e7d8 80%);overflow:hidden}
+.consult .hero-portrait{display:flex;align-items:center;justify-content:flex-end;padding:18px 0 0;isolation:isolate}
+.consult .hero-portrait .portrait{height:calc(100% - 12px);max-height:665px;width:auto;max-width:96%;object-position:center bottom;filter:drop-shadow(14px 8px 18px #36443514);margin-bottom:0}
+.consult .hero-portrait .name{left:24px;right:var(--g);bottom:48px;max-width:none;background:#fff9ef;color:var(--deep);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;box-shadow:0 8px 23px #193b3120;padding:15px 21px}
+.consult .hero-portrait .name>strong{grid-column:1;font-size:clamp(20px,1.85vw,27px);line-height:1.14}
+.consult .hero-portrait .name>span:not(.experience){grid-column:1}
+.consult .hero-portrait .name .experience{grid-column:2;grid-row:1/4;flex-direction:column;align-items:center;justify-content:center;margin:0;gap:3px;white-space:nowrap;color:var(--green)}
+.consult .hero-portrait .name .experience strong{font-size:clamp(44px,4vw,61px)}
+.consult .consult-story .consult-clinic img{border-radius:0}
+.consult .consult-story{gap:clamp(28px,5vw,74px)}
+.consult .journey{padding-top:45px}
+.align .hero h1{max-width:17ch;font-size:clamp(42px,4.55vw,69px)}
+.braces .hero-image,.align .hero-image{height:100%}
+@media(min-width:901px) and (max-width:1150px){
+ .consult .hero-portrait .name{left:16px;right:16px;bottom:46px;padding:13px 16px}
+ .consult .hero-portrait .name>strong{font-size:19px}
+ .consult .hero-portrait .name>span{font-size:12px}
+ .consult .hero-portrait .name .experience strong{font-size:42px}
+ .align .hero h1{font-size:clamp(40px,4.5vw,57px)}
+ .braces .hero-image,.align .hero-image{height:90%}
+}
+@media(max-width:900px){
+ .consult .hero-copy{padding:25px var(--g) 27px;width:auto}
+ .consult .hero-portrait{padding:18px var(--g) 22px}
+ .consult .hero-portrait .portrait{height:clamp(320px,90vw,475px);max-height:none;width:auto;max-width:100%}
+ .consult .hero-portrait .name{left:auto;right:auto;bottom:auto;max-width:none;position:relative;margin-top:-10px;width:100%;padding:15px 16px;gap:4px 12px}
+ .consult .hero-portrait .name>strong{font-size:21px}
+ .consult .hero-portrait .name>span{font-size:13px}
+ .consult .hero-portrait .name .experience strong{font-size:42px}
+ .consult-visual{width:100%}
+ .consult .journey{padding-top:35px}
+ .align .hero h1{font-size:clamp(35px,9vw,58px);max-width:none}
+ .braces .hero-image,.align .hero-image{height:auto}
+}
+@media(max-width:360px){
+ .consult .hero-portrait .name>strong{font-size:18px}
+ .consult .hero-portrait .name .experience strong{font-size:38px}
+ .align .hero h1{font-size:32px}
+}
