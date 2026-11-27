@@ -1,8 +1,17 @@
 (() => {
- const bar=document.querySelector('.mobile-actions'), hero=document.querySelector('.hero .action'), contact=document.querySelector('#callback');
- if(!bar||!hero||!contact)return;
+ const bar=document.querySelector('.fixed-contacts'), mast=document.querySelector('.mast-contacts');
+ if(!bar||!mast)return;
  let queued=false;
- const sync=()=>{queued=false;const r=hero.getBoundingClientRect(),c=contact.getBoundingClientRect();bar.hidden=!(r.bottom<0&&c.top>innerHeight-90)};
+ const sync=()=>{
+  queued=false;
+  const dock=mast.getBoundingClientRect().top<=Math.max(0,bar.hidden?0:bar.getBoundingClientRect().top);
+  if(dock===!bar.hidden)return;
+  const from=dock?mast:bar,to=dock?bar:mast;
+  const active=[...from.querySelectorAll('a')].indexOf(document.activeElement);
+  bar.hidden=!dock;
+  mast.classList.toggle('is-docked',dock);
+  if(active>=0)to.querySelectorAll('a')[active].focus({preventScroll:true});
+ };
  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(sync)}};
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});sync();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');

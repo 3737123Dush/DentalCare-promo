@@ -1,0 +1,41 @@
+/* V4.14: the initial header and persistent contact dock use the same links. */
+body:has(.fixed-contacts) { --contact-top: 12px; }
+html:has(.fixed-contacts) { scroll-padding-top: 88px; }
+.mast-contacts,.fixed-contacts { display:flex; align-items:center; gap:8px; }
+.mast-contacts { flex:none; }
+.mast-contacts.is-docked { visibility:hidden; }
+.fixed-contacts[hidden] { display:none; }
+.fixed-contacts {
+  position:fixed; z-index:40; top:max(var(--contact-top),env(safe-area-inset-top));
+  right:max(var(--g),calc((100vw - 1800px)/2 + var(--g)),env(safe-area-inset-right));
+  padding:5px; border-radius:10px; background:var(--white);
+  box-shadow:0 5px 24px #193b3129;
+}
+.quick-book {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:48px; padding:10px 15px; border:1px solid #a8b6a8;
+  border-radius:7px; background:#fff9ef; color:var(--deep);
+  font-size:15px; font-weight:650; line-height:1.2; white-space:nowrap;
+}
+.quick-book:hover { background:#e2e7dc; }
+.fixed-contacts .phone-action { min-height:48px; padding:8px 14px; }
+.fixed-contacts .phone-copy strong { font-size:clamp(19px,1.6vw,24px); }
+@media(max-width:900px) {
+  html:has(.fixed-contacts) { scroll-padding-top:72px; }
+  .mast-contacts { flex-direction:column; align-items:stretch; gap:4px; }
+  .mast-contacts .phone-action { min-height:34px; padding:6px 9px; }
+  .mast-contacts .phone-copy>span { display:none; }
+  .mast-contacts .quick-book { min-height:36px; padding:5px 8px; font-size:13px; }
+  .fixed-contacts {
+    top:max(6px,env(safe-area-inset-top)); left:max(8px,env(safe-area-inset-left));
+    right:max(8px,env(safe-area-inset-right)); gap:6px; padding:4px;
+  }
+  .fixed-contacts .phone-action { flex:1; justify-content:center; min-width:0; min-height:44px; padding:7px 8px; }
+  .fixed-contacts .phone-copy strong { font-size:clamp(15px,4vw,22px); }
+  .fixed-contacts .phone-copy>span { display:none; }
+  .fixed-contacts .quick-book { min-height:44px; padding:8px 13px; font-size:14px; }
+}
+@media(max-width:360px) {
+  .mast-contacts .phone-action { padding-inline:7px; }
+  .fixed-contacts .quick-book { padding-inline:10px; }
+}

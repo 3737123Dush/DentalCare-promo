@@ -3,7 +3,7 @@
 from pathlib import Path
 import importlib.util, re, shutil, html, subprocess, hashlib
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'dist-v413'
+OUT=ROOT/'dist-v414'
 spec=importlib.util.spec_from_file_location('promo', ROOT/'build.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 E=m.esc
@@ -14,8 +14,12 @@ def image(name,alt,cls='',lazy=True):
 def action(h):
     return f'<a class="action" href="#callback">{E(h["cta"])}<span aria-hidden="true" class="arrow">→</span></a>'
 
-def header():
-    return f'<header class="mast"><div class="identity">{m.brand()}<span class="city">Стоматология <br>Ростов-на-Дону</span></div><a class="phone-action" href="tel:{E(m.phone)}">{phone_icon}<span class="phone-copy"><strong>{E(m.display)}</strong><span>Позвонить в клинику</span></span></a></header>'
+def contact_links():
+    return f'<a class="phone-action" href="tel:{E(m.phone)}" aria-label="Позвонить в клинику: {E(m.display)}">{phone_icon}<span class="phone-copy"><strong>{E(m.display)}</strong><span>Позвонить в клинику</span></span></a><a class="quick-book" href="#callback">Записаться</a>'
+
+def header(landing=False):
+    contacts=f'<div class="mast-contacts">{contact_links()}</div>' if landing else f'<a class="phone-action" href="tel:{E(m.phone)}">{phone_icon}<span class="phone-copy"><strong>{E(m.display)}</strong><span>Позвонить в клинику</span></span></a>'
+    return f'<header class="mast"><div class="identity">{m.brand()}<span class="city">Стоматология <br>Ростов-на-Дону</span></div>{contacts}</header>'
 
 def doc(title,body,theme=''):
     refinements='<link rel="stylesheet" href="/assets/promo-v41.css?v=4.4">' if theme and theme!='implant' else ''
@@ -24,8 +28,8 @@ def doc(title,body,theme=''):
     if theme=='consult':
         refinements+='<link rel="stylesheet" href="/assets/consult-v43.css?v=4.6">'
     if theme:
-        refinements+='<link rel="stylesheet" href="/assets/scene-transitions.css?v=4.8"><link rel="stylesheet" href="/assets/cost-disclosure.css?v=4.12">'
-    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>{E(title)} · Дентал Кеа</title><link rel="stylesheet" href="/assets/onest.css"><link rel="stylesheet" href="/assets/promo-v4.css?v=4.4">{refinements}<script defer src="/assets/site.js"></script><script defer src="/assets/promo-v4.js?v=4"></script></head><body class="{E(theme)}">{body}</body></html>'
+        refinements+='<link rel="stylesheet" href="/assets/scene-transitions.css?v=4.8"><link rel="stylesheet" href="/assets/cost-disclosure.css?v=4.12"><link rel="stylesheet" href="/assets/fixed-contacts.css?v=4.14">'
+    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>{E(title)} · Дентал Кеа</title><link rel="stylesheet" href="/assets/onest.css"><link rel="stylesheet" href="/assets/promo-v4.css?v=4.4">{refinements}<script defer src="/assets/site.js"></script><script defer src="/assets/promo-v4.js?v=4.14"></script></head><body class="{E(theme)}">{body}</body></html>'
 
 def offer(h):
     parts=[]
@@ -128,7 +132,7 @@ def render(e):
     bridge_sub='<p>Что вы обсудите с врачом</p>' if theme=='consult' else ''
     related_title='All-on-4' if theme=='implant' else E(c['other'][1])
     related_sub='<p>Восстановление всего зубного ряда на 4 имплантах</p>' if theme=='implant' else '<p>Варианты восстановления зубов</p>' if theme=='consult' else ''
-    hero=f'<main id="main"><div class="cover">{header()}<section class="hero" aria-labelledby="service-title">{hero_art}<div class="hero-copy"><h1 id="service-title">{title}</h1><div class="hero-offer" aria-label="{E(h["price"])}">{offer(h)}</div><p class="hero-desc">{E(h["qualification"])}</p>{action(h)}</div></section><nav class="bridge" aria-label="Подробнее об услуге"><a href="{E(detail["target"])}">{f'<div><span>{bridge_title}</span>{bridge_sub}</div>' if theme=='consult' else f'<span>{bridge_title}</span>'}<span aria-hidden="true" class="arrow">→</span></a><a href="{E(c["other"][0])}"><div><span>{related_title}</span>{related_sub}</div><span aria-hidden="true" class="arrow">→</span></a></nav></div>'
+    hero=f'<main id="main"><div class="cover">{header(landing=True)}<section class="hero" aria-labelledby="service-title">{hero_art}<div class="hero-copy"><h1 id="service-title">{title}</h1><div class="hero-offer" aria-label="{E(h["price"])}">{offer(h)}</div><p class="hero-desc">{E(h["qualification"])}</p>{action(h)}</div></section><nav class="bridge" aria-label="Подробнее об услуге"><a href="{E(detail["target"])}">{f'<div><span>{bridge_title}</span>{bridge_sub}</div>' if theme=='consult' else f'<span>{bridge_title}</span>'}<span aria-hidden="true" class="arrow">→</span></a><a href="{E(c["other"][0])}"><div><span>{related_title}</span>{related_sub}</div><span aria-hidden="true" class="arrow">→</span></a></nav></div>'
     story=method(e,c,h);price=cost(e,c,h);process=journey(c)
     if theme=='align':
         scenes=price+story+process
@@ -148,7 +152,7 @@ def render(e):
 <section class="contact" id="callback"><div><h2>Давайте обсудим<br>ваш план лечения.</h2><p>Администратор поможет записаться на приём.</p><a class="contact-phone" href="tel:{E(m.phone)}"><span>Позвонить в клинику</span><strong>{E(m.display)}</strong>{phone_icon}</a></div><form id="callback-form"><h3>Обратный звонок</h3><label for="phone">Номер телефона</label><input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 (___) ___-__-__" disabled><label class="consent"><input type="checkbox" disabled> Согласие на обработку персональных данных</label><button type="submit" disabled>Перезвоните мне</button><p class="form-note">Онлайн-запись пока недоступна. Позвоните в клинику.</p></form></section></div>
 </main>
 {m.footer()}
-<div class="mobile-actions" hidden><a href="tel:{E(m.phone)}">{phone_icon}<span>{E(m.display)}</span></a><a class="action" href="#callback">Записаться</a></div>
+<div class="fixed-contacts" role="group" aria-label="Связаться с клиникой" hidden>{contact_links()}</div>
 """
     return doc(h['headline'],hero+'<div class="care-sequence">'+scenes+'</div>'+tail,theme)
 
@@ -188,7 +192,7 @@ def build():
         if hashlib.sha256(source.read_bytes()).hexdigest()!=digest:
             raise ValueError('Consult artwork integrity mismatch: '+source_name)
         shutil.copyfile(source,out/target_name)
-    for n in ('promo-v4.css','promo-v4.js','promo-v41.css','consult-v43.css','doctor-scenes.css','scene-transitions.css','cost-disclosure.css'):shutil.copyfile(Path(__file__).with_name(n),out/n)
+    for n in ('promo-v4.css','promo-v4.js','promo-v41.css','consult-v43.css','doctor-scenes.css','scene-transitions.css','cost-disclosure.css','fixed-contacts.css'):shutil.copyfile(Path(__file__).with_name(n),out/n)
     shutil.copyfile(ROOT/'site.js',out/'site.js')
     for e in m.M['entries']:write(e['path'],render(e))
     write('/review-v3/',render(m.M['entries'][0]))
