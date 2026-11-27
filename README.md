@@ -1,15 +1,15 @@
 # DentalCare-promo
 
-V4.14 — шесть статических рекламных лендингов DentalCare161.
+V4.15 — шесть статических рекламных лендингов DentalCare161.
 Предпросмотр: https://promodentalcare.duckdns.org/
 
 ## Сборка
 Требуются Python 3 и ImageMagick (`identify`, `convert`).
 ```sh
 python3 v4/build.py
-python3 -m http.server 8080 --directory dist-v414
+python3 -m http.server 8080 --directory dist-v415
 ```
-Результат — `dist-v414/`. Исходники изображений и шрифтов включены; доступ к сети при сборке не требуется.
+Результат — `dist-v415/`. Исходники изображений и шрифтов включены; доступ к сети при сборке не требуется.
 
 ## Проверка
 Требуются Node.js, Playwright Core и Chromium:

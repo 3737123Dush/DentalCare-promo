@@ -3,7 +3,7 @@
 from pathlib import Path
 import importlib.util, re, shutil, html, subprocess, hashlib
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'dist-v414'
+OUT=ROOT/'dist-v415'
 spec=importlib.util.spec_from_file_location('promo', ROOT/'build.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 E=m.esc
@@ -29,7 +29,7 @@ def doc(title,body,theme=''):
         refinements+='<link rel="stylesheet" href="/assets/consult-v43.css?v=4.6">'
     if theme:
         refinements+='<link rel="stylesheet" href="/assets/scene-transitions.css?v=4.8"><link rel="stylesheet" href="/assets/cost-disclosure.css?v=4.12"><link rel="stylesheet" href="/assets/fixed-contacts.css?v=4.14">'
-    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>{E(title)} · Дентал Кеа</title><link rel="stylesheet" href="/assets/onest.css"><link rel="stylesheet" href="/assets/promo-v4.css?v=4.4">{refinements}<script defer src="/assets/site.js"></script><script defer src="/assets/promo-v4.js?v=4.14"></script></head><body class="{E(theme)}">{body}</body></html>'
+    return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>{E(title)} · Дентал Кеа</title><link rel="stylesheet" href="/assets/onest.css"><link rel="stylesheet" href="/assets/promo-v4.css?v=4.15">{refinements}<script defer src="/assets/site.js"></script><script defer src="/assets/promo-v4.js?v=4.14"></script></head><body class="{E(theme)}">{body}</body></html>'
 
 def offer(h):
     parts=[]
@@ -142,8 +142,7 @@ def render(e):
         scenes=story+process+price+materials(h)
     else:
         scenes=story+process+price
-    faq=''.join(f'<details><summary>{E(q)}<span aria-hidden="true"></span></summary><p>{E(a)}</p></details>' for q,a in c['faq'])
-    tail=f"""<div class="visit-sequence"><section class="questions" id="faq"><h2>Что ещё важно знать</h2><div class="answers">{faq}</div></section>
+    tail=f"""<div class="visit-sequence">
 <section class="clinics" id="clinics">
 <div class="clinic-head"><h2>Дентал Кеа<br>в Ростове-на-Дону</h2></div>
 <div class="clinic-layout"><div class="clinic-gallery" role="group" aria-labelledby="orbital-address"><figure>{image('clinic.webp','Вход в клинику на Орбитальной, 15')}</figure><figure>{image('reception.webp','Ресепшен клиники на Орбитальной, 15')}</figure></div>

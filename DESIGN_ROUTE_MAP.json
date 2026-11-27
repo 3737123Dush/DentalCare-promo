@@ -137,7 +137,6 @@
         "prices",
         "doctor",
         "process",
-        "faq",
         "clinics",
         "callback"
       ],
@@ -146,7 +145,6 @@
         "prices",
         "process",
         "doctor",
-        "faq",
         "clinics",
         "callback",
         "doctor-tonyan"
@@ -192,7 +190,6 @@
         "prices",
         "doctor",
         "process",
-        "faq",
         "clinics",
         "callback"
       ],
@@ -201,7 +198,6 @@
         "prices",
         "process",
         "doctor",
-        "faq",
         "clinics",
         "callback",
         "doctor-tonyan",
@@ -256,7 +252,6 @@
         "doctor",
         "prices",
         "process",
-        "faq",
         "clinics",
         "callback"
       ],
@@ -268,7 +263,6 @@
         "prices",
         "process",
         "doctor",
-        "faq",
         "clinics",
         "callback",
         "doctor-kocharov"
@@ -322,7 +316,6 @@
         "zirconia",
         "implant-crown",
         "prices",
-        "faq",
         "clinics",
         "callback"
       ],
@@ -334,7 +327,6 @@
         "implant-crown",
         "prices",
         "doctor",
-        "faq",
         "clinics",
         "callback",
         "doctor-kocharov"
@@ -385,7 +377,6 @@
         "methods",
         "prices",
         "process",
-        "faq",
         "clinics",
         "callback"
       ],
@@ -394,7 +385,6 @@
         "prices",
         "process",
         "doctor",
-        "faq",
         "clinics",
         "callback",
         "doctor-ivanova"
@@ -444,7 +434,6 @@
         "doctor",
         "methods",
         "process",
-        "faq",
         "clinics",
         "callback"
       ],
@@ -453,7 +442,6 @@
         "prices",
         "process",
         "doctor",
-        "faq",
         "clinics",
         "callback",
         "doctor-ivanova"
